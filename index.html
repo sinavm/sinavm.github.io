@@ -1,220 +1,364 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SiNAVM | سینا وی ام — پلتفرم هوشمند اینترنت آزاد و ابزارهای شبکه</title>
-  <meta name="description" content="SiNAVM؛ دسترسی سریع، امن و هوشمند به اینترنت آزاد. اشتراک‌های خودکار V2Ray، Sing-Box، Amnezia، WireGuard و ابزارهای پایش وضعیت شبکه ایران.">
-  
-  <!-- استاندارد فاوآیکون برای گوگل و مرورگرها -->
-  <link rel="icon" type="image/png" sizes="192x192" href="https://github.io">
-  <link rel="apple-touch-icon" sizes="180x180" href="https://github.io">
-  <link rel="canonical" href="https://github.io">
-
-  <!-- فونت استاندارد وزیرمتن و جت‌برینز مونو -->
-  <link href="https://jsdelivr.net" rel="stylesheet">
-  <link href="https://googleapis.com" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg-main: #070B14;
-      --bg-card: rgba(17, 24, 39, 0.72);
-      --bg-card-hover: rgba(30, 41, 59, 0.85);
-      --border-subtle: rgba(148, 163, 184, 0.14);
-      --border-active: rgba(59, 130, 246, 0.55);
-      --primary: #3B82F6;
-      --primary-glow: rgba(59, 130, 246, 0.25);
-      --emerald: #10B981;
-      --amber: #F59E0B;
-      --text-main: #F8FAFC;
-      --text-muted: #94A3B8;
-      --mono: 'JetBrains Mono', monospace;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Vazirmatn', sans-serif;
-      background-color: var(--bg-main);
-      background-image: 
-        radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.12), transparent 35%),
-        radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.08), transparent 40%);
-      color: var(--text-main);
-      line-height: 1.65;
-      min-height: 100vh;
-    }
-
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-
-    /* نوار ناوبری بالا */
-    header {
-      position: sticky; top: 0; z-index: 50;
-      backdrop-filter: blur(16px);
-      background: rgba(7, 11, 20, 0.8);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .nav-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 68px;
-    }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text-main); }
-    .brand img { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border-subtle); }
-    .brand-title { font-weight: 800; font-size: 1.2rem; letter-spacing: 0.5px; }
-    .status-pill {
-      display: flex; align-items: center; gap: 8px;
-      background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.25);
-      padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; color: #6EE7B7;
-    }
-    .pulse-dot {
-      width: 8px; height: 8px; background: var(--emerald); border-radius: 50%;
-      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-    }
-
-    /* بخش Hero */
-    .hero { text-align: center; padding: 56px 0 36px; }
-    .hero-badge {
-      display: inline-block; padding: 5px 14px; border-radius: 999px;
-      background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.3);
-      color: #93C5FD; font-size: 0.85rem; margin-bottom: 16px;
-    }
-    .hero h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); font-weight: 900; margin-bottom: 14px; }
-    .hero p { color: var(--text-muted); max-width: 640px; margin: 0 auto 28px; font-size: 1.02rem; }
-
-    /* ویزارد اتصال هوشمند */
-    .wizard-box {
-      background: var(--bg-card); border: 1px solid var(--border-subtle);
-      border-radius: 20px; padding: 28px; backdrop-filter: blur(12px);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.4); margin-bottom: 44px;
-    }
-    .wizard-step-title { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 12px; font-weight: 600; }
-    .selector-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 12px; margin-bottom: 24px;
-    }
-    .sel-btn {
-      background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border-subtle);
-      color: var(--text-main); padding: 14px 12px; border-radius: 12px;
-      cursor: pointer; font-family: inherit; font-size: 0.95rem; font-weight: 600;
-      transition: all 0.2s ease; display: flex; flex-direction: column; align-items: center; gap: 6px;
-    }
-    .sel-btn:hover { border-color: var(--border-active); background: var(--bg-card-hover); }
-    .sel-btn.active {
-      background: rgba(59, 130, 246, 0.18); border-color: var(--primary);
-      box-shadow: 0 0 20px var(--primary-glow); color: #fff;
-    }
-
-    /* باکس خروجی هوشمند */
-    .result-panel {
-      background: rgba(9, 13, 22, 0.9); border: 1px solid rgba(59, 130, 246, 0.35);
-      border-radius: 16px; padding: 22px; display: grid;
-      grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: center;
-    }
-    @media (max-width: 768px) { .result-panel { grid-template-columns: 1fr; } }
-    .sub-url-box {
-      font-family: var(--mono); font-size: 0.82rem; background: #04070D;
-      border: 1px solid var(--border-subtle); padding: 12px 14px; border-radius: 10px;
-      color: #93C5FD; overflow-x: auto; white-space: nowrap; margin: 10px 0 14px; direction: ltr;
-    }
-    .action-row { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn {
-      padding: 11px 18px; border-radius: 10px; border: none; cursor: pointer;
-      font-family: inherit; font-weight: 700; font-size: 0.9rem;
-      display: inline-flex; align-items: center; gap: 8px; text-decoration: none; transition: 0.2s;
-    }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: #2563EB; }
-    .btn-outline { background: rgba(255,255,255,0.06); color: var(--text-main); border: 1px solid var(--border-subtle); }
-    .btn-outline:hover { background: rgba(255,255,255,0.12); }
-
-    .app-recommend-card {
-      background: rgba(30, 41, 59, 0.45); border: 1px solid var(--border-subtle);
-      border-radius: 14px; padding: 16px;
-    }
-
-    /* تب‌ها و بخش سرویس‌ها */
-    .tabs-bar { display: flex; gap: 10px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 4px; }
-    .tab-btn {
-      background: var(--bg-card); border: 1px solid var(--border-subtle);
-      color: var(--text-muted); padding: 10px 18px; border-radius: 10px;
-      cursor: pointer; font-family: inherit; font-weight: 600; white-space: nowrap;
-    }
-    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    .services-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 16px; margin-bottom: 48px;
-    }
-    .srv-card {
-      background: var(--bg-card); border: 1px solid var(--border-subtle);
-      border-radius: 16px; padding: 20px; transition: 0.2s;
-    }
-    .srv-card:hover { border-color: var(--border-active); transform: translateY(-2px); }
-    .srv-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .srv-tag {
-      font-size: 0.75rem; padding: 3px 10px; border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14); color: #6EE7B7; font-weight: 600;
-    }
-    .srv-desc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px; }
-
-    /* بخش ابزارهای شبکه و رادار */
-    .tools-banner {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(59, 130, 246, 0.12));
-      border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 18px;
-      padding: 24px; display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 16px; margin-bottom: 48px;
-    }
-
-    /* اعلان کپی */
-    #toast {
-      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px);
-      background: var(--emerald); color: #042F2E; font-weight: 800;
-      padding: 12px 24px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-      transition: transform 0.3s ease; z-index: 100;
-    }
-    #toast.show { transform: translateX(-50%) translateY(0); }
-
-    footer {
-      border-top: 1px solid var(--border-subtle); padding: 28px 0;
-      text-align: center; color: var(--text-muted); font-size: 0.88rem;
-    }
-    footer a { color: #93C5FD; text-decoration: none; margin: 0 8px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دانلود فیلترشکن رایگان و کانفیگ V2Ray برای اندروید و آیفون | SiNAVM</title>
+<meta name="description" content="راهنمای دانلود فیلترشکن رایگان و قوی برای اندروید، آیفون و ویندوز به همراه کانفیگ رایگان V2Ray، لینک سابسکریپشن، Sing-box، WireGuard و آموزش رفع قطعی اتصال در SiNAVM.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="googlebot" content="index,follow">
+<meta name="theme-color" content="#070b14">
+<link rel="canonical" href="https://sinavm.github.io/">
+<link rel="icon" type="image/jpeg" sizes="711x711" href="https://sinavm.github.io/favicon.jpg">
+<link rel="apple-touch-icon" href="https://sinavm.github.io/favicon.jpg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="SiNAVM">
+<meta property="og:title" content="دانلود فیلترشکن و کانفیگ رایگان V2Ray | SiNAVM">
+<meta property="og:description" content="راهنمای انتخاب VPN برای اندروید و iOS و ویندوز به همراه آموزش کانفیگ V2Ray و پروتکل‌های جدید.">
+<meta property="og:url" content="https://sinavm.github.io/">
+<meta property="og:image" content="https://sinavm.github.io/logo/sinavm_logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="دانلود فیلترشکن و کانفیگ رایگان V2Ray | SiNAVM">
+<meta name="twitter:description" content="راهنمای فیلترشکن برای اندروید و آیفون و ویندوز و آموزش کانفیگ‌های V2Ray و Sing-box.">
+<meta name="twitter:image" content="https://sinavm.github.io/logo/sinavm_logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "SiNAVM",
+  "alternateName": ["سینا وی ام", "SiNAVM"],
+  "url": "https://sinavm.github.io/",
+  "inLanguage": "fa-IR",
+  "description": "راهنمای ابزارهای دسترسی به اینترنت آزاد و آموزش VPN و کانفیگ‌های V2Ray و Sing-box و WireGuard."
+}
+</script>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #070b14;
+  --panel: rgba(17, 24, 39, .78);
+  --panel2: rgba(30, 41, 59, .55);
+  --line: rgba(148, 163, 184, .16);
+  --blue: #3b82f6;
+  --cyan: #06b6d4;
+  --green: #10b981;
+  --gold: #fbbf24;
+  --white: #f8fafc;
+  --muted: #a7b3c5;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Vazirmatn', sans-serif;
+  color: var(--white);
+  background: var(--bg);
+  background-image: radial-gradient(circle at 12% 5%, rgba(59,130,246,.16), transparent 32%), radial-gradient(circle at 88% 22%, rgba(16,185,129,.09), transparent 34%);
+  line-height: 1.9;
+}
+a { color: inherit; }
+.container { width: min(1080px, calc(100% - 36px)); margin-inline: auto; }
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(7,11,20,.88);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(18px);
+}
+.nav-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 900; font-size: 1.15rem; }
+.brand img { width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--line); object-fit: cover; }
+.brand span span { color: var(--blue); font-weight: 600; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: .88rem; transition: color .2s; }
+.nav-links a:hover { color: var(--cyan); }
+.nav-cta, .primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 12px;
+  padding: 11px 18px;
+  background: linear-gradient(135deg, #2563eb, #0891b2);
+  color: white;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(37,99,235,.2);
+  transition: transform .2s, filter .2s;
+}
+.nav-cta:hover, .primary-btn:hover { transform: translateY(-2px); filter: brightness(1.12); }
+.hero { text-align: center; padding: 76px 0 48px; }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 15px;
+  border: 1px solid rgba(59,130,246,.3);
+  border-radius: 999px;
+  color: #93c5fd;
+  background: rgba(59,130,246,.1);
+  font-size: .86rem;
+  font-weight: 700;
+}
+.hero h1 { max-width: 900px; margin: 20px auto 14px; font-size: clamp(1.8rem, 4.5vw, 3.1rem); line-height: 1.5; font-weight: 900; }
+.hero h1 span { color: #67e8f9; }
+.hero p { max-width: 790px; margin: 0 auto 25px; color: var(--muted); font-size: 1.03rem; }
+.hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.secondary-btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 17px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--muted); background: rgba(255,255,255,.035); font-weight: 700; }
+.quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin: 12px auto 48px; }
+.quick-card { padding: 18px; border: 1px solid var(--line); border-radius: 17px; background: var(--panel); text-align: center; text-decoration: none; transition: .2s; }
+.quick-card:hover { border-color: rgba(6,182,212,.5); transform: translateY(-3px); }
+.quick-card strong { display: block; font-size: 1rem; }
+.quick-card span { display: block; color: var(--muted); font-size: .8rem; margin-top: 3px; }
+.section { margin: 0 auto 28px; scroll-margin-top: 95px; }
+.section-head { margin-bottom: 16px; }
+.section-kicker { color: var(--cyan); font-size: .78rem; font-weight: 800; letter-spacing: .3px; }
+.section h2 { margin: 3px 0 6px; font-size: clamp(1.3rem, 3vw, 1.9rem); line-height: 1.55; }
+.section-head p, .body-copy { color: var(--muted); margin: 0; }
+.panel { border: 1px solid var(--line); border-radius: 20px; padding: 24px; background: var(--panel); box-shadow: 0 18px 50px rgba(0,0,0,.12); }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 15px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 15px; }
+.info-card { padding: 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel2); }
+.info-card h3 { margin: 0 0 7px; font-size: 1.05rem; }
+.info-card p { color: var(--muted); margin: 0; font-size: .91rem; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.tag { border: 1px solid rgba(59,130,246,.25); background: rgba(59,130,246,.08); color: #bfdbfe; border-radius: 999px; padding: 4px 10px; font-size: .78rem; }
+.platform-list { display: grid; gap: 12px; }
+.platform-item { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 15px; background: rgba(255,255,255,.025); }
+.platform-item h3 { margin: 0 0 3px; font-size: 1rem; }
+.platform-item p { margin: 0; color: var(--muted); font-size: .86rem; }
+.text-link { color: #7dd3fc; text-decoration: none; font-weight: 800; white-space: nowrap; }
+.text-link:hover { text-decoration: underline; }
+.notice { border-right: 3px solid var(--gold); background: rgba(251,191,36,.07); color: #e8d7a7; border-radius: 12px; padding: 13px 16px; font-size: .88rem; margin-top: 17px; }
+.steps { counter-reset: step; display: grid; gap: 12px; }
+.step { position: relative; padding: 14px 58px 14px 16px; background: rgba(255,255,255,.03); border: 1px solid var(--line); border-radius: 14px; color: var(--muted); }
+.step::before { counter-increment: step; content: counter(step); position: absolute; right: 16px; top: 15px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 9px; color: white; background: rgba(59,130,246,.24); font-weight: 900; }
+.step strong { color: var(--white); }
+.faq-list { display: grid; gap: 10px; }
+details { border: 1px solid var(--line); background: rgba(255,255,255,.025); border-radius: 13px; padding: 14px 17px; }
+summary { cursor: pointer; font-weight: 800; }
+details p { color: var(--muted); margin: 10px 0 0; font-size: .91rem; }
+.final-cta { text-align: center; padding: 34px 22px; background: linear-gradient(135deg, rgba(37,99,235,.16), rgba(16,185,129,.09)); border: 1px solid rgba(59,130,246,.25); border-radius: 22px; }
+.final-cta h2 { margin: 0 0 8px; }
+.final-cta p { color: var(--muted); margin: 0 auto 18px; max-width: 700px; }
+.site-footer { margin-top: 55px; border-top: 1px solid var(--line); padding: 28px 0 35px; text-align: center; color: var(--muted); font-size: .86rem; }
+.site-footer a { color: #93c5fd; text-decoration: none; margin: 0 7px; }
+.site-footer a:hover { color: var(--cyan); }
+.footer-brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; font-weight: 900; color: var(--white) !important; margin-bottom: 8px !important; }
+.footer-brand img { width: 30px; height: 30px; border-radius: 9px; }
+.legal-links { margin-top: 16px; padding-top: 13px; border-top: 1px solid var(--line); line-height: 2.2; }
+@media (max-width: 760px) {
+  .nav-links { display: none; }
+  .nav-inner { min-height: 65px; }
+  .hero { padding: 55px 0 35px; }
+  .quick-grid { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .panel { padding: 18px; }
+}
+@media (max-width: 480px) {
+  .container { width: min(100% - 26px, 1080px); }
+  .brand { font-size: 1rem; }
+  .brand img { width: 36px; height: 36px; }
+  .nav-cta { padding: 9px 12px; font-size: .8rem; }
+  .platform-item { align-items: flex-start; flex-direction: column; }
+}
+</style>
 </head>
 <body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="https://sinavm.github.io/" aria-label="صفحه اصلی SiNAVM">
+      <img src="https://sinavm.github.io/logo/sinavm_logo.jpg" alt="لوگوی SiNAVM" width="42" height="42">
+      <span>SiNAVM <span>Panel</span></span>
+    </a>
+    <nav class="nav-links" aria-label="ناوبری اصلی">
+      <a href="#platforms">سیستم‌عامل‌ها</a>
+      <a href="#protocols">کانفیگ و پروتکل‌ها</a>
+      <a href="#troubleshooting">رفع اختلال</a>
+      <a href="#apps">اپلیکیشن‌ها</a>
+      <a href="#faq">سوالات متداول</a>
+    </nav>
+    <a class="nav-cta" href="https://sinavm.github.io/sinavm/">ورود به صفحه اصلی <span aria-hidden="true">←</span></a>
+  </div>
+</header>
 
-  <header>
-    <div class="container nav-inner">
-      <a href="https://github.io" class="brand">
-        <img src="https://github.io" alt="SiNAVM Logo">
-        <span class="brand-title">SiNAVM <span style="color:var(--primary);font-weight:500;">Panel</span></span>
-      </a>
-      <div class="status-pill">
-        <span class="pulse-dot"></span>
-        <span>سیستم خودکار: فعال (آپدیت هر ۳ ساعت)</span>
+<main class="container">
+  <section class="hero">
+    <span class="eyebrow"><span aria-hidden="true">●</span> راهنمای اینترنت آزاد از SiNAVM</span>
+    <h1>دانلود فیلترشکن رایگان و قوی برای <span>اندروید و آیفون و ویندوز</span></h1>
+    <p>در SiNAVM راهنمای انتخاب VPN و ابزارهای اتصال را پیدا می‌کنید. از دانلود فیلترشکن پرسرعت تا کانفیگ رایگان V2Ray و آموزش برنامه‌های سازگار با گوشی و کامپیوتر. برای دریافت ابزارها و مشاهده سرویس‌ها وارد صفحه اصلی شوید.</p>
+    <div class="hero-actions">
+      <a class="primary-btn" href="https://sinavm.github.io/sinavm/">مشاهده ابزارها و کانفیگ‌ها <span aria-hidden="true">←</span></a>
+      <a class="secondary-btn" href="#protocols">آشنایی با پروتکل‌ها</a>
+    </div>
+  </section>
+
+  <nav class="quick-grid" aria-label="دسترسی سریع">
+    <a class="quick-card" href="#platforms"><strong>VPN اندروید</strong><span>راهنمای گوشی‌های Android</span></a>
+    <a class="quick-card" href="#platforms"><strong>VPN آیفون</strong><span>راهنمای iOS و iPadOS</span></a>
+    <a class="quick-card" href="#platforms"><strong>VPN ویندوز</strong><span>اتصال در کامپیوتر</span></a>
+    <a class="quick-card" href="#protocols"><strong>کانفیگ V2Ray</strong><span>سابسکریپشن و پروتکل‌ها</span></a>
+  </nav>
+
+  <section class="section" id="platforms">
+    <div class="section-head">
+      <span class="section-kicker">انتخاب دستگاه</span>
+      <h2>دانلود VPN رایگان برای اندروید و آیفون و ویندوز</h2>
+      <p>برای انتخاب فیلترشکن مناسب ابتدا سیستم‌عامل دستگاه و برنامه سازگار با آن را مشخص کنید. نسخه برنامه را از منبع معتبر دریافت کنید و قبل از وارد کردن کانفیگ از سازگاری پروتکل مطمئن شوید.</p>
+    </div>
+    <div class="panel platform-list">
+      <article class="platform-item">
+        <div><h3>دانلود فیلترشکن برای اندروید</h3><p>راهنمای انتخاب برنامه‌های VPN و کلاینت‌های V2Ray برای گوشی و تبلت اندرویدی.</p></div>
+        <a class="text-link" href="https://sinavm.github.io/sinavm/">مشاهده ابزارها ←</a>
+      </article>
+      <article class="platform-item">
+        <div><h3>فیلترشکن برای آیفون و دانلود VPN برای iOS</h3><p>آشنایی با کلاینت‌های سازگار با آیفون و آیپد و روش افزودن اشتراک در برنامه.</p></div>
+        <a class="text-link" href="https://sinavm.github.io/sinavm/">مشاهده ابزارها ←</a>
+      </article>
+      <article class="platform-item">
+        <div><h3>فیلترشکن برای ویندوز و دانلود فیلترشکن کامپیوتر</h3><p>راهنمای استفاده از کلاینت دسکتاپ و وارد کردن لینک اشتراک روی رایانه.</p></div>
+        <a class="text-link" href="https://sinavm.github.io/sinavm/">مشاهده ابزارها ←</a>
+      </article>
+      <article class="platform-item">
+        <div><h3>فیلترشکن قوی و پرسرعت</h3><p>برای انتخاب اتصال بهتر، پایداری شبکه و تاخیر و سازگاری سرور را در کنار سرعت بررسی کنید.</p></div>
+        <a class="text-link" href="https://sinavm.github.io/sinavm/">ورود به SiNAVM ←</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="protocols">
+    <div class="section-head">
+      <span class="section-kicker">کانفیگ و اشتراک</span>
+      <h2>کانفیگ رایگان V2Ray و لینک سابسکریپشن پروتکل‌های جدید</h2>
+      <p>اگر برنامه‌های آماده پاسخگوی نیازتان نیستند می‌توانید از کلاینت‌های تخصصی و لینک اشتراک استفاده کنید. نوع لینک و پروتکل باید با برنامه مقصد سازگار باشد.</p>
+    </div>
+    <div class="grid-2">
+      <article class="info-card">
+        <h3>کانفیگ رایگان V2Ray و V2RayNG</h3>
+        <p>V2RayNG یکی از کلاینت‌های شناخته‌شده اندروید است. برای استفاده از کانفیگ V2RayNG یا لینک سابسکریپشن V2Ray ابتدا برنامه سازگار را نصب کنید و سپس اشتراک را در بخش مربوط به آن وارد کنید.</p>
+        <div class="tag-row"><span class="tag">کانفیگ رایگان v2ray</span><span class="tag">لینک سابسکریپشن v2ray</span><span class="tag">دانلود برنامه v2rayng</span></div>
+      </article>
+      <article class="info-card">
+        <h3>کانفیگ Sing-box و آموزش برنامه</h3>
+        <p>Sing-box یک هسته اتصال چندپروتکلی است که در کلاینت‌های مختلف استفاده می‌شود. هنگام افزودن کانفیگ Sing-box به قالب فایل و روش ورود اطلاعات در برنامه توجه کنید.</p>
+        <div class="tag-row"><span class="tag">کانفیگ sing-box</span><span class="tag">آموزش برنامه sing box</span></div>
+      </article>
+      <article class="info-card">
+        <h3>کانفیگ HTTP Custom</h3>
+        <p>فایل‌های HTTP Custom به تنظیمات و نسخه برنامه وابسته‌اند. فایل ناشناس یا قدیمی را بدون بررسی منبع و مجوزهای موردنیاز وارد نکنید.</p>
+        <div class="tag-row"><span class="tag">کانفیگ http custom</span><span class="tag">فایل http custom جدید</span></div>
+      </article>
+      <article class="info-card">
+        <h3>WireGuard و کانفیگ WARP</h3>
+        <p>WireGuard پروتکلی سبک برای ایجاد تونل رمزگذاری‌شده است. WARP نیز راهکار جداگانه‌ای بر پایه فناوری‌های Cloudflare است و تنظیمات آن با هر فایل WireGuard یکسان نیست.</p>
+        <div class="tag-row"><span class="tag">کانفیگ wireguard رایگان</span><span class="tag">کانفیگ وارپ</span></div>
+      </article>
+    </div>
+    <div class="notice">کانفیگ‌ها ممکن است با توجه به وضعیت شبکه و محدودیت‌های اپراتور تغییر کنند. هیچ کانفیگی تضمین دائمی برای اتصال یا سرعت ثابت ندارد.</div>
+  </section>
+
+  <section class="section" id="troubleshooting">
+    <div class="section-head">
+      <span class="section-kicker">راهنمای عیب‌یابی</span>
+      <h2>فیلترشکن که الان کار کند و راهکارهای زمان اختلال اینترنت</h2>
+      <p>در زمان اختلال یا محدودیت شدید ممکن است یک پروتکل روی یک شبکه کار کند و روی شبکه دیگر در دسترس نباشد. پیش از تغییر مکرر تنظیمات این موارد را بررسی کنید.</p>
+    </div>
+    <div class="panel">
+      <div class="grid-3">
+        <article class="info-card">
+          <h3>فیلترشکن برای نت ملی</h3>
+          <p>عبارت‌هایی مانند VPN برای اینترنت ملی معمولاً هنگام اختلال جستجو می‌شوند. دسترسی به سرویس‌های خارجی به مسیر ارتباطی و وضعیت شبکه وابسته است و راهکار عمومی و قطعی وجود ندارد.</p>
+        </article>
+        <article class="info-card">
+          <h3>فیلترشکن جدید و فعال</h3>
+          <p>فعال بودن یک سرویس را باید در همان زمان و روی همان اپراتور آزمایش کرد. تاریخ انتشار فایل به تنهایی نشانه فعال بودن یا امن بودن آن نیست.</p>
+        </article>
+        <article class="info-card">
+          <h3>چرا V2Ray کار نمی‌کند</h3>
+          <p>انقضای اشتراک و ساعت نادرست دستگاه و نسخه قدیمی کلاینت و تغییر شبکه از علت‌های رایج اختلال هستند.</p>
+        </article>
+      </div>
+      <div class="steps" style="margin-top:17px">
+        <div class="step"><strong>شبکه را عوض کنید.</strong> اتصال Wi-Fi و اینترنت همراه را جداگانه آزمایش کنید.</div>
+        <div class="step"><strong>زمان و تاریخ دستگاه را بررسی کنید.</strong> تنظیم خودکار زمان می‌تواند از خطاهای گواهی و اتصال جلوگیری کند.</div>
+        <div class="step"><strong>اشتراک را به‌روزرسانی کنید.</strong> اگر لینک منقضی شده یا سرور تغییر کرده است اطلاعات جدید را از منبع سرویس دریافت کنید.</div>
+        <div class="step"><strong>نسخه کلاینت را بررسی کنید.</strong> برنامه را فقط از منبع معتبر به‌روزرسانی کنید و تنظیمات ناشناس را اجرا نکنید.</div>
       </div>
     </div>
-  </header>
+  </section>
 
-  <main class="container">
-    <!-- بخش معرفی -->
-    <section class="hero">
-      <span class="hero-badge">نسل جدید زیرساخت دسترسی آزاد · SVM Engine</span>
-      <h1>اتصال هوشمند، سریع و بدون محدودیت</h1>
-      <p>دستگاه و وضعیت اینترنت خود را انتخاب کنید تا بهترین اشتراک فعال و اپلیکیشن سازگار به صورت خودکار برایتان آماده شود.</p>
-    </section>
+  <section class="section" id="apps">
+    <div class="section-head">
+      <span class="section-kicker">برنامه‌های کاربردی</span>
+      <h2>دانلود برنامه Happ و V2RayTun و Hiddify و ابزارهای دیگر</h2>
+      <p>نام برنامه به تنهایی نوع اتصال را مشخص نمی‌کند. پیش از افزودن کانفیگ مطمئن شوید برنامه از پروتکل و قالب اشتراک موردنظر پشتیبانی می‌کند.</p>
+    </div>
+    <div class="grid-3">
+      <article class="info-card"><h3>Happ و V2RayTun</h3><p>کلاینت‌هایی برای مدیریت اشتراک‌ها و اتصال‌های مبتنی بر پروتکل‌های پشتیبانی‌شده.</p><div class="tag-row"><span class="tag">دانلود برنامه happ</span><span class="tag">دانلود برنامه v2raytun</span></div></article>
+      <article class="info-card"><h3>Hiddify و Streisand</h3><p>برنامه‌هایی برای مدیریت اتصال روی سیستم‌عامل‌های پشتیبانی‌شده. سازگاری نسخه و دستگاه را بررسی کنید.</p><div class="tag-row"><span class="tag">دانلود hiddify</span><span class="tag">دانلود برنامه streisand</span></div></article>
+      <article class="info-card"><h3>Psiphon و Lantern و Bifrost</h3><p>ابزارهایی با شیوه عملکرد متفاوت که انتخاب آن‌ها به سیستم‌عامل و نیاز اتصال شما بستگی دارد.</p><div class="tag-row"><span class="tag">دانلود سایفون</span><span class="tag">دانلود لنترن</span><span class="tag">دانلود بیفروست</span></div></article>
+    </div>
+  </section>
 
-    <!-- ویزارد اتصال هوشمند -->
-    <section class="wizard-box">
-      <div class="wizard-step-title">۱. سیستم‌عامل دستگاه خود را انتخاب کنید:</div>
-      <div class="selector-grid" id="os-selector">
-        <button class="sel-btn active" data-os="android">📱 اندروید (Android)</button>
-        <button class="sel-btn" data-os="ios">🍎 آیفون / آیپد (iOS)</button>
-        <button class="sel-btn" data-os="windows">💻 ویندوز (Windows)</button>
-        <button class="sel-btn" data-os="mac">🖥️ مک (macOS)</button>
-      </div>
+  <section class="section" id="use-cases">
+    <div class="section-head">
+      <span class="section-kicker">نیازهای تخصصی</span>
+      <h2>VPN برای ترید و گیمینگ و اتصال پایدارتر</h2>
+      <p>برای فعالیت‌های حساس مانند ترید یا بازی آنلاین تنها سرعت دانلود مهم نیست. ثبات آدرس IP و تاخیر و نوسان اتصال و سیاست سرویس‌دهنده را هم بررسی کنید.</p>
+    </div>
+    <div class="grid-2">
+      <article class="info-card">
+        <h3>خرید VPN آی‌پی ثابت</h3>
+        <p>اگر به IP ثابت نیاز دارید پیش از خرید درباره اختصاصی یا اشتراکی بودن IP و کشور محل خروج و امکان حفظ IP در تمدید سرویس سؤال کنید. تغییر IP می‌تواند باعث بررسی امنیتی حساب‌ها شود.</p>
+        <div class="tag-row"><span class="tag">خرید vpn آی پی ثابت</span><span class="tag">خرید فیلترشکن پرسرعت بدون قطعی</span></div>
+      </article>
+      <article class="info-card">
+        <h3>فیلترشکن برای ترید بایننس و بازی آنلاین</h3>
+        <p>برای ترید بایننس ثبات موقعیت و رعایت قوانین پلتفرم اهمیت دارد. برای بازی آنلاین نیز پینگ و جیتر و مسیر شبکه را در ساعات مختلف اندازه‌گیری کنید.</p>
+        <div class="tag-row"><span class="tag">فیلترشکن برای ترید بایننس</span><span class="tag">فیلترشکن پینگ پایین برای بازی</span></div>
+      </article>
+    </div>
+  </section>
 
+  <section class="section" id="faq">
+    <div class="section-head">
+      <span class="section-kicker">پرسش‌های رایج</span>
+      <h2>سوالات متداول دانلود VPN و کانفیگ</h2>
+    </div>
+    <div class="panel faq-list">
+      <details><summary>از کجا فیلترشکن رایگان و پرسرعت دانلود کنم؟</summary><p>ابتدا سیستم‌عامل خود را مشخص کنید و برنامه را از منبع رسمی آن بگیرید. برای مشاهده ابزارها و راهنمای کانفیگ‌های معرفی‌شده در SiNAVM از دکمه ورود به صفحه اصلی استفاده کنید.</p></details>
+      <details><summary>تفاوت V2RayNG و Sing-box چیست؟</summary><p>V2RayNG یک کلاینت اندرویدی است و Sing-box یک هسته چندپروتکلی است که در برنامه‌های مختلف به کار می‌رود. نوع کانفیگ باید با کلاینت مقصد سازگار باشد.</p></details>
+      <details><summary>چرا لینک سابسکریپشن به‌روزرسانی نمی‌شود؟</summary><p>ممکن است لینک منقضی شده باشد یا دسترسی شبکه به نشانی اشتراک برقرار نباشد. آدرس را دوباره بررسی کنید و از منبع اصلی سرویس راهنمای به‌روزرسانی را بگیرید.</p></details>
+      <details><summary>آیا VPN آی‌پی ثابت برای ترید مناسب است؟</summary><p>IP ثابت می‌تواند از تغییر مکرر موقعیت خروج جلوگیری کند اما به تنهایی امنیت یا پذیرش حساب را تضمین نمی‌کند. قوانین پلتفرم و شرایط سرویس VPN را بررسی کنید.</p></details>
+      <details><summary>آیا یک فیلترشکن روی همه اپراتورها کار می‌کند؟</summary><p>خیر. مسیر شبکه و محدودیت‌ها و کیفیت ارتباط در اپراتورها و مناطق مختلف متفاوت است. عملکرد باید در شبکه مورد استفاده آزمایش شود.</p></details>
+    </div>
+  </section>
+
+  <section class="section final-cta">
+    <h2>برای دریافت ابزارها و مشاهده راهنمای کامل SiNAVM آماده‌اید؟</h2>
+    <p>صفحه اصلی شامل ابزارهای اتصال و راهنمای استفاده از اشتراک‌ها و برنامه‌های سازگار است. با انتخاب دکمه زیر در همین تب وارد صفحه اصلی می‌شوید.</p>
+    <a class="primary-btn" href="https://sinavm.github.io/sinavm/">رفتن به صفحه اصلی SiNAVM <span aria-hidden="true">←</span></a>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <a class="footer-brand" href="https://sinavm.github.io/"><img src="https://sinavm.github.io/logo/sinavm_logo.jpg" alt="" width="30" height="30">SiNAVM</a>
+    <div>راهنمای ابزارهای اینترنت آزاد و آموزش VPN و کانفیگ‌های شبکه</div>
+    <div style="margin-top:9px"><a href="https://t.me/sinavm" rel="noopener noreferrer">کانال تلگرام SiNAVM</a></div>
+    <nav class="legal-links" aria-label="پیوندهای حقوقی">
+      <a href="https://sinavm.github.io/sinavm/legal_pages/about.html">درباره ما</a>
+      <a href="https://sinavm.github.io/sinavm/user-rights.html">منشور حقوق کاربران</a>
+      <a href="https://sinavm.github.io/sinavm/legal_pages/terms.html">شرایط استفاده</a>
+    </nav>
+    <div style="margin-top:12px">© SiNAVM</div>
+  </div>
+</footer>
+</body>
+</html>
